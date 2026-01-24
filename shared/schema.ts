@@ -57,7 +57,7 @@ export const insertTaskSchema = createInsertSchema(tasks, {
 export const insertNoteSchema = createInsertSchema(notes).omit({ id: true, userId: true, createdAt: true });
 export const insertResourceSchema = createInsertSchema(resources).omit({ id: true, userId: true });
 
-export type User = typeof users.$inferSelect;
+export type User = typeof usersTable.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type Task = typeof tasks.$inferSelect;
 export type InsertTask = z.infer<typeof insertTaskSchema>;

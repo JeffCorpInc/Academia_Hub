@@ -61,14 +61,27 @@ export function setupAuth(app: Express) {
 
   passport.deserializeUser(async (id: any, done) => {
     try {
+      console.log("Deserializing user ID:", id, "Type:", typeof id);
+      // Replit Auth uses string UUIDs with hyphens
+      // Local users use numeric IDs (as numbers or numeric strings)
       if (typeof id === 'string' && id.includes('-')) {
         const user = await authStorage.getUser(id);
         done(null, user);
       } else {
-        const user = await storage.getUser(Number(id));
+        const numericId = Number(id);
+        if (isNaN(numericId)) {
+          // Fallback if id is a string sub but doesn't have hyphens
+          const user = await authStorage.getUser(id);
+          return done(null, user);
+        }
+        const user = await storage.getUser(numericId);
+        if (!user) {
+          console.error("User not found for numeric ID:", numericId);
+        }
         done(null, user);
       }
     } catch (err) {
+      console.error("Deserialization error:", err);
       done(err);
     }
   });
@@ -86,6 +99,7 @@ export function setupAuth(app: Express) {
 
   app.post("/api/register", async (req, res, next) => {
     try {
+      console.log("Registering user:", req.body.username);
       const existingUser = await storage.getUserByUsername(req.body.username);
       if (existingUser) {
         return res.status(400).json({ message: "Username already exists" });
@@ -97,11 +111,16 @@ export function setupAuth(app: Express) {
         password: hashedPassword,
       });
 
+      console.log("User created:", user.id);
       req.login(user, (err) => {
-        if (err) { return next(err); }
+        if (err) { 
+          console.error("Login after register failed:", err);
+          return next(err); 
+        }
         return res.status(201).json(user);
       });
     } catch (err) {
+      console.error("Registration error:", err);
       next(err);
     }
   });

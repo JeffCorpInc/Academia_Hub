@@ -62,9 +62,9 @@ async function upsertUser(claims: any) {
 
 export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
-  app.use(getSession());
-  app.use(passport.initialize());
-  app.use(passport.session());
+  // app.use(getSession()); // Session is already set up in local auth
+  // app.use(passport.initialize());
+  // app.use(passport.session());
 
   const config = await getOidcConfig();
 
