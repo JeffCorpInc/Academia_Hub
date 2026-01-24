@@ -60,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <GraduationCap className="text-primary-foreground w-6 h-6" />
           </div>
           <div>
-            <h1 className="font-display font-bold text-xl leading-none">Scholar</h1>
+            <h1 className="font-display font-bold text-xl leading-none">Academia Hub</h1>
             <p className="text-xs text-muted-foreground mt-1">Academic Manager</p>
           </div>
         </div>
@@ -130,7 +130,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
             <GraduationCap className="text-primary-foreground w-5 h-5" />
           </div>
-          <span className="font-display font-bold text-lg">Scholar</span>
+          <span className="font-display font-bold text-lg">Academia Hub</span>
         </div>
         <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
           <SheetTrigger asChild>

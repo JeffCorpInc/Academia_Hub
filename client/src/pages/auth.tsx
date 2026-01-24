@@ -42,7 +42,7 @@ export default function AuthPage() {
             <div className="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
               <GraduationCap className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-display font-bold">Scholar</h1>
+            <h1 className="text-2xl font-display font-bold">Academia Hub</h1>
           </div>
         </div>
 
@@ -56,7 +56,7 @@ export default function AuthPage() {
         </div>
 
         <div className="relative z-10 text-sm text-primary-foreground/60">
-          © {new Date().getFullYear()} Scholar App. Built for excellence.
+          © 2026 Scholar App. Built for excellence.
         </div>
       </div>
 
