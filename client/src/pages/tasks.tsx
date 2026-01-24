@@ -103,8 +103,8 @@ export default function TasksPage() {
 
       <TaskDialog 
         open={isDialogOpen} 
-        onOpenChange={(open) => !open && handleClose()} 
-        onSubmit={(data) => {
+        onOpenChange={(open: boolean) => !open && handleClose()} 
+        onSubmit={(data: any) => {
           if (editingTask) {
             updateTask.mutate({ id: editingTask.id, ...data });
           } else {
