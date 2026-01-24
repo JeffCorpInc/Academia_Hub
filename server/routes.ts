@@ -29,7 +29,11 @@ export async function registerRoutes(
   app.post(api.tasks.create.path, requireAuth, async (req, res) => {
     try {
       const input = api.tasks.create.input.parse(req.body);
-      const task = await storage.createTask({ ...input, userId: req.user!.id });
+      const task = await storage.createTask({ 
+        ...input, 
+        userId: req.user!.id,
+        dueDate: input.dueDate ? new Date(input.dueDate) : null
+      });
       res.status(201).json(task);
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -46,7 +50,10 @@ export async function registerRoutes(
     const id = parseInt(req.params.id);
     try {
       const input = api.tasks.update.input.parse(req.body);
-      const updated = await storage.updateTask(id, input);
+      const updated = await storage.updateTask(id, {
+        ...input,
+        dueDate: input.dueDate ? new Date(input.dueDate) : undefined
+      });
       if (!updated) return res.status(404).json({ message: "Task not found" });
       res.json(updated);
     } catch (err) {

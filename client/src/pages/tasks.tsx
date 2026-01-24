@@ -157,7 +157,14 @@ function TaskDialog({ open, onOpenChange, onSubmit, initialData }: any) {
             </div>
             <div className="space-y-2">
               <Label>Due Date</Label>
-              <Input type="date" {...form.register("dueDate")} />
+              <Input 
+                type="date" 
+                onChange={(e) => {
+                  const val = e.target.value;
+                  form.setValue("dueDate", val ? new Date(val).toISOString() : null);
+                }}
+                defaultValue={initialData?.dueDate ? new Date(initialData.dueDate).toISOString().split('T')[0] : ""}
+              />
             </div>
           </div>
           <div className="flex justify-end pt-4">

@@ -48,7 +48,9 @@ export const insertUserSchema = createInsertSchema(users).pick({
   avatarUrl: true,
 });
 
-export const insertTaskSchema = createInsertSchema(tasks).omit({ id: true, userId: true });
+export const insertTaskSchema = createInsertSchema(tasks, {
+  dueDate: z.string().nullable().transform(val => val ? new Date(val) : null).optional(),
+}).omit({ id: true, userId: true });
 export const insertNoteSchema = createInsertSchema(notes).omit({ id: true, userId: true, createdAt: true });
 export const insertResourceSchema = createInsertSchema(resources).omit({ id: true, userId: true });
 
