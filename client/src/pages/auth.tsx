@@ -56,7 +56,7 @@ export default function AuthPage() {
         </div>
 
         <div className="relative z-10 text-sm text-primary-foreground/60">
-          © 2026 Scholar App. Built for excellence.
+          © 2026 Academia Hub App. Built for excellence.
         </div>
       </div>
 
