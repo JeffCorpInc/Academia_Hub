@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth } from "./auth";
+import { setupAuth, registerAuthRoutes } from "./replit_integrations/auth";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
@@ -10,7 +10,8 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   // Setup authentication
-  setupAuth(app);
+  await setupAuth(app);
+  registerAuthRoutes(app);
 
   // Helper to ensure user is authenticated
   const requireAuth = (req: any, res: any, next: any) => {

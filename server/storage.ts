@@ -1,5 +1,5 @@
 import { 
-  users, tasks, notes, resources,
+  usersTable as users, tasks, notes, resources,
   type User, type InsertUser,
   type Task, type InsertTask,
   type Note, type InsertNote,

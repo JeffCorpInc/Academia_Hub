@@ -2,7 +2,9 @@ import { pgTable, text, serial, integer, boolean, timestamp, json } from "drizzl
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
+export * from "./models/auth";
+
+export const usersTable = pgTable("users_local", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
@@ -40,7 +42,7 @@ export const resources = pgTable("resources", {
   status: text("status").default("active"),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
+export const insertUserSchema = createInsertSchema(usersTable).pick({
   username: true,
   password: true,
   displayName: true,
@@ -51,6 +53,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
 export const insertTaskSchema = createInsertSchema(tasks, {
   dueDate: z.string().nullable().transform(val => val ? new Date(val) : null).optional(),
 }).omit({ id: true, userId: true });
+
 export const insertNoteSchema = createInsertSchema(notes).omit({ id: true, userId: true, createdAt: true });
 export const insertResourceSchema = createInsertSchema(resources).omit({ id: true, userId: true });
 

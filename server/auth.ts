@@ -7,6 +7,8 @@ import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
 import { User as SelectUser } from "@shared/schema";
+import { usersTable } from "@shared/schema";
+import { authStorage } from "./replit_integrations/auth";
 import { pool } from "./db";
 
 const scryptAsync = promisify(scrypt);
@@ -53,14 +55,19 @@ export function setupAuth(app: Express) {
     }),
   );
 
-  passport.serializeUser((user, done) => {
-    done(null, (user as SelectUser).id);
+  passport.serializeUser((user: any, done) => {
+    done(null, user.id);
   });
 
-  passport.deserializeUser(async (id: number, done) => {
+  passport.deserializeUser(async (id: any, done) => {
     try {
-      const user = await storage.getUser(id);
-      done(null, user);
+      if (typeof id === 'string' && id.includes('-')) {
+        const user = await authStorage.getUser(id);
+        done(null, user);
+      } else {
+        const user = await storage.getUser(Number(id));
+        done(null, user);
+      }
     } catch (err) {
       done(err);
     }

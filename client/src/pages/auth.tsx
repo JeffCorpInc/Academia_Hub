@@ -16,13 +16,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { GraduationCap, ArrowRight } from "lucide-react";
+import { GraduationCap, ArrowRight, Chrome } from "lucide-react";
 import { insertUserSchema } from "@shared/schema";
 
 export default function AuthPage() {
   const [activeTab, setActiveTab] = useState("login");
   const { login, register, isLoggingIn, isRegistering, user } = useAuth();
   const [, setLocation] = useLocation();
+
+  const handleGoogleLogin = () => {
+    window.location.href = "/api/login";
+  };
 
   if (user) {
     setLocation("/");
@@ -68,26 +72,46 @@ export default function AuthPage() {
             <p className="text-muted-foreground mt-2">Enter your credentials to access your account.</p>
           </div>
 
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="login">Login</TabsTrigger>
-              <TabsTrigger value="register">Register</TabsTrigger>
-            </TabsList>
+          <div className="space-y-4">
+            <Button 
+              variant="outline" 
+              className="w-full h-11 bg-background hover:bg-accent border-border"
+              onClick={handleGoogleLogin}
+            >
+              <Chrome className="w-5 h-5 mr-2" />
+              Continue with Google
+            </Button>
 
-            <TabsContent value="login">
-              <LoginForm 
-                onSubmit={(data) => login(data, { onSuccess: () => setLocation("/") })} 
-                isLoading={isLoggingIn} 
-              />
-            </TabsContent>
-            
-            <TabsContent value="register">
-              <RegisterForm 
-                onSubmit={(data) => register(data, { onSuccess: () => setActiveTab("login") })} 
-                isLoading={isRegistering} 
-              />
-            </TabsContent>
-          </Tabs>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground font-medium tracking-wider">Or continue with email</span>
+              </div>
+            </div>
+
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2 mb-8">
+                <TabsTrigger value="login">Login</TabsTrigger>
+                <TabsTrigger value="register">Register</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="login">
+                <LoginForm 
+                  onSubmit={(data) => login(data, { onSuccess: () => setLocation("/") })} 
+                  isLoading={isLoggingIn} 
+                />
+              </TabsContent>
+              
+              <TabsContent value="register">
+                <RegisterForm 
+                  onSubmit={(data) => register(data, { onSuccess: () => setActiveTab("login") })} 
+                  isLoading={isRegistering} 
+                />
+              </TabsContent>
+            </Tabs>
+          </div>
         </div>
       </div>
     </div>
