@@ -43,11 +43,44 @@ function getFileIcon(mimeType: string) {
   return { icon: File, color: "text-muted-foreground", bg: "bg-muted/40", label: "File" };
 }
 
+async function fetchFileBlob(lectureId: number): Promise<{ blob: Blob; filename: string } | null> {
+  const res = await fetch(`/api/lectures/${lectureId}/file`, { credentials: "include" });
+  if (!res.ok) return null;
+  const disposition = res.headers.get("content-disposition") || "";
+  const match = disposition.match(/filename="([^"]+)"/);
+  const filename = match ? match[1] : "file";
+  const blob = await res.blob();
+  return { blob, filename };
+}
+
 function LectureCard({ lecture, onDelete }: { lecture: Lecture; onDelete: (id: number) => void }) {
   const fileInfo = getFileIcon(lecture.mimeType);
   const FileIcon = fileInfo.icon;
   const isPdf = lecture.mimeType === "application/pdf";
-  const fileUrl = `/api/lectures/${lecture.id}/file`;
+  const [loading, setLoading] = useState(false);
+
+  const handleView = async () => {
+    setLoading(true);
+    const result = await fetchFileBlob(lecture.id);
+    setLoading(false);
+    if (!result) return;
+    const url = URL.createObjectURL(result.blob);
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+
+  const handleDownload = async () => {
+    setLoading(true);
+    const result = await fetchFileBlob(lecture.id);
+    setLoading(false);
+    if (!result) return;
+    const url = URL.createObjectURL(result.blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = lecture.originalName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  };
 
   return (
     <Card className="flex flex-row items-center gap-4 p-4 group hover:border-primary/40 transition-all">
@@ -71,25 +104,25 @@ function LectureCard({ lecture, onDelete }: { lecture: Lecture; onDelete: (id: n
           <Button
             variant="ghost"
             size="icon"
-            asChild
             className="text-muted-foreground hover:text-primary"
             title="View in browser"
+            onClick={handleView}
+            disabled={loading}
+            data-testid={`button-view-${lecture.id}`}
           >
-            <a href={fileUrl} target="_blank" rel="noreferrer">
-              <Eye className="w-4 h-4" />
-            </a>
+            <Eye className="w-4 h-4" />
           </Button>
         ) : null}
         <Button
           variant="ghost"
           size="icon"
-          asChild
           className="text-muted-foreground hover:text-primary"
           title="Download"
+          onClick={handleDownload}
+          disabled={loading}
+          data-testid={`button-download-${lecture.id}`}
         >
-          <a href={fileUrl} download={lecture.originalName}>
-            <Download className="w-4 h-4" />
-          </a>
+          <Download className="w-4 h-4" />
         </Button>
         <Button
           variant="ghost"
@@ -97,6 +130,7 @@ function LectureCard({ lecture, onDelete }: { lecture: Lecture; onDelete: (id: n
           className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
           title="Delete"
           onClick={() => onDelete(lecture.id)}
+          data-testid={`button-delete-${lecture.id}`}
         >
           <Trash2 className="w-4 h-4" />
         </Button>
