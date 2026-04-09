@@ -2,7 +2,7 @@ import { pgTable, text, serial, integer, boolean, timestamp, json } from "drizzl
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export * from "./models/auth";
+export { sessions } from "./models/auth";
 
 export const usersTable = pgTable("users_local", {
   id: serial("id").primaryKey(),
