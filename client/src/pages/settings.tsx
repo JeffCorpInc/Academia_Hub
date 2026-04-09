@@ -161,7 +161,8 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <Label>Email</Label>
-                  <Input {...register("email")} type="email" placeholder="your@email.com" />
+                  <Input value={(user as any)?.email || ""} type="email" disabled className="opacity-60" />
+                  <p className="text-xs text-muted-foreground">Email cannot be changed.</p>
                 </div>
               </div>
 
