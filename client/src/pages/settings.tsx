@@ -15,6 +15,7 @@ import { useRef, useState } from "react";
 interface ProfileFormData {
   displayName: string;
   bio: string;
+  email: string;
   role: string;
   gender: string;
   linkedinUrl: string;
@@ -33,6 +34,7 @@ export default function SettingsPage() {
     defaultValues: {
       displayName: (user as any)?.displayName || "",
       bio: (user as any)?.bio || "",
+      email: (user as any)?.email || "",
       role: (user as any)?.role || "",
       gender: (user as any)?.gender || "",
       linkedinUrl: (user as any)?.linkedinUrl || "",
@@ -158,9 +160,8 @@ export default function SettingsPage() {
                   <Input {...register("displayName")} placeholder="Your full name" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Username</Label>
-                  <Input value={(user as any)?.username || ""} disabled className="opacity-60" />
-                  <p className="text-xs text-muted-foreground">Username cannot be changed.</p>
+                  <Label>Email</Label>
+                  <Input {...register("email")} type="email" placeholder="your@email.com" />
                 </div>
               </div>
 

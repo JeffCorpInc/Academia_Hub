@@ -11,6 +11,7 @@ export const usersTable = pgTable("users_local", {
   displayName: text("display_name"),
   bio: text("bio"),
   avatarUrl: text("avatar_url"),
+  email: text("email"),
   role: text("role"), // student, teacher, professor, director, owner
   gender: text("gender"), // male, female, other, prefer_not_to_say
   linkedinUrl: text("linkedin_url"),
@@ -64,6 +65,7 @@ export const insertUserSchema = createInsertSchema(usersTable).pick({
   displayName: true,
   bio: true,
   avatarUrl: true,
+  email: true,
   role: true,
   gender: true,
   linkedinUrl: true,

@@ -143,11 +143,12 @@ export function setupAuth(app: Express) {
       return res.sendStatus(401);
     }
     try {
-      const { displayName, bio, avatarUrl, role, gender, linkedinUrl, githubUrl, websiteUrl } = req.body;
+      const { displayName, bio, avatarUrl, email, role, gender, linkedinUrl, githubUrl, websiteUrl } = req.body;
       const updated = await storage.updateUser((req.user as any).id, {
         displayName,
         bio,
         avatarUrl,
+        email,
         role,
         gender,
         linkedinUrl,
