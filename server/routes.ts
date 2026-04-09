@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth as setupLocalAuth } from "./auth";
-import { setupAuth as setupReplitAuth, registerAuthRoutes } from "./replit_integrations/auth";
+import { setupAuth as setupReplitAuth } from "./replit_integrations/auth";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
@@ -13,7 +13,6 @@ export async function registerRoutes(
   // Setup authentication
   setupLocalAuth(app);
   await setupReplitAuth(app);
-  registerAuthRoutes(app);
 
   // Helper to ensure user is authenticated
   const requireAuth = (req: any, res: any, next: any) => {

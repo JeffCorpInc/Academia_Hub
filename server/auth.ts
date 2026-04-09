@@ -138,6 +138,20 @@ export function setupAuth(app: Express) {
     }
     res.json(req.user);
   });
+
+  app.patch("/api/user", async (req, res, next) => {
+    if (!req.isAuthenticated()) {
+      return res.sendStatus(401);
+    }
+    try {
+      const { displayName, bio, avatarUrl } = req.body;
+      const updated = await storage.updateUser((req.user as any).id, { displayName, bio, avatarUrl });
+      if (!updated) return res.status(404).json({ message: "User not found" });
+      res.json(updated);
+    } catch (err) {
+      next(err);
+    }
+  });
 }
 
 export async function hashPassword(password: string) {

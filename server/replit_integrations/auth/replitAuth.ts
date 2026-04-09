@@ -7,6 +7,8 @@ import type { Express, RequestHandler } from "express";
 import memoize from "memoizee";
 import connectPg from "connect-pg-simple";
 import { authStorage } from "./storage";
+import { storage } from "../../storage";
+import { randomBytes } from "crypto";
 
 const getOidcConfig = memoize(
   async () => {
@@ -40,17 +42,8 @@ export function getSession() {
   });
 }
 
-function updateUserSession(
-  user: any,
-  tokens: client.TokenEndpointResponse & client.TokenEndpointResponseHelpers
-) {
-  user.claims = tokens.claims();
-  user.access_token = tokens.access_token;
-  user.refresh_token = tokens.refresh_token;
-  user.expires_at = user.claims?.exp;
-}
-
-async function upsertUser(claims: any) {
+async function findOrCreateLocalUser(claims: any) {
+  // Upsert into replit_users table for record keeping
   await authStorage.upsertUser({
     id: claims["sub"],
     email: claims["email"],
@@ -58,13 +51,26 @@ async function upsertUser(claims: any) {
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
   });
+
+  // Find or create a users_local entry so the user can use tasks/notes/resources
+  const username = claims["email"] || `replit_${claims["sub"]}`;
+  let localUser = await storage.getUserByUsername(username);
+  if (!localUser) {
+    const dummyPassword = `${randomBytes(64).toString("hex")}.${randomBytes(16).toString("hex")}`;
+    const nameParts = [claims["first_name"], claims["last_name"]].filter(Boolean);
+    localUser = await storage.createUser({
+      username,
+      password: dummyPassword,
+      displayName: nameParts.length > 0 ? nameParts.join(" ") : null,
+      avatarUrl: claims["profile_image_url"] || null,
+    });
+  }
+
+  return localUser;
 }
 
 export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
-  // app.use(getSession()); // Session is already set up in local auth
-  // app.use(passport.initialize());
-  // app.use(passport.session());
 
   const config = await getOidcConfig();
 
@@ -72,16 +78,16 @@ export async function setupAuth(app: Express) {
     tokens: client.TokenEndpointResponse & client.TokenEndpointResponseHelpers,
     verified: passport.AuthenticateCallback
   ) => {
-    const user = {};
-    updateUserSession(user, tokens);
-    await upsertUser(tokens.claims());
-    verified(null, user);
+    try {
+      const localUser = await findOrCreateLocalUser(tokens.claims());
+      verified(null, localUser);
+    } catch (err) {
+      verified(err as Error);
+    }
   };
 
-  // Keep track of registered strategies
   const registeredStrategies = new Set<string>();
 
-  // Helper function to ensure strategy exists for a domain
   const ensureStrategy = (domain: string) => {
     const strategyName = `replitauth:${domain}`;
     if (!registeredStrategies.has(strategyName)) {
@@ -111,7 +117,7 @@ export async function setupAuth(app: Express) {
     ensureStrategy(req.hostname);
     passport.authenticate(`replitauth:${req.hostname}`, {
       successReturnToOrRedirect: "/",
-      failureRedirect: "/api/login",
+      failureRedirect: "/auth",
     })(req, res, next);
   });
 
@@ -127,31 +133,9 @@ export async function setupAuth(app: Express) {
   });
 }
 
-export const isAuthenticated: RequestHandler = async (req, res, next) => {
-  const user = req.user as any;
-
-  if (!req.isAuthenticated() || !user.expires_at) {
+export const isAuthenticated: RequestHandler = (req, res, next) => {
+  if (!req.isAuthenticated()) {
     return res.status(401).json({ message: "Unauthorized" });
   }
-
-  const now = Math.floor(Date.now() / 1000);
-  if (now <= user.expires_at) {
-    return next();
-  }
-
-  const refreshToken = user.refresh_token;
-  if (!refreshToken) {
-    res.status(401).json({ message: "Unauthorized" });
-    return;
-  }
-
-  try {
-    const config = await getOidcConfig();
-    const tokenResponse = await client.refreshTokenGrant(config, refreshToken);
-    updateUserSession(user, tokenResponse);
-    return next();
-  } catch (error) {
-    res.status(401).json({ message: "Unauthorized" });
-    return;
-  }
+  return next();
 };

@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { insertUserSchema, insertTaskSchema, insertNoteSchema, insertResourceSchema, users, tasks, notes, resources } from './schema';
+import { insertUserSchema, insertTaskSchema, insertNoteSchema, insertResourceSchema, usersTable, tasks, notes, resources } from './schema';
+
+export type { User, InsertUser, Task, InsertTask, Note, InsertNote, Resource, InsertResource } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -24,7 +26,7 @@ export const api = {
       path: '/api/register',
       input: insertUserSchema,
       responses: {
-        201: z.custom<typeof users.$inferSelect>(),
+        201: z.custom<typeof usersTable.$inferSelect>(),
         400: errorSchemas.validation,
       },
     },
@@ -33,7 +35,7 @@ export const api = {
       path: '/api/login',
       input: z.object({ username: z.string(), password: z.string() }),
       responses: {
-        200: z.custom<typeof users.$inferSelect>(),
+        200: z.custom<typeof usersTable.$inferSelect>(),
         401: errorSchemas.unauthorized,
       },
     },
@@ -48,7 +50,7 @@ export const api = {
       method: 'GET' as const,
       path: '/api/user',
       responses: {
-        200: z.custom<typeof users.$inferSelect>(),
+        200: z.custom<typeof usersTable.$inferSelect>(),
         401: errorSchemas.unauthorized,
       },
     },
