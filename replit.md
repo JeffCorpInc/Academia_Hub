@@ -2,7 +2,7 @@
 
 ## Overview
 
-Academia Hub is a full-stack academic productivity application designed for students to manage their academic life. It provides task management, note-taking, and resource organization features with a clean, modern interface. The application uses a React frontend with Express backend, PostgreSQL database, and session-based authentication.
+Academia Hub is a full-stack academic productivity application designed for students to manage their academic life. It provides task management, note-taking, resource organization, and lecture file management features with a clean, modern interface. The application uses a React frontend with Express backend, PostgreSQL database, and session-based authentication supporting both local accounts and Google (Replit Auth) login.
 
 ## User Preferences
 
@@ -35,7 +35,9 @@ The server uses a storage layer pattern (IStorage interface) that abstracts data
 - **Migrations**: Drizzle Kit with migrations output to ./migrations
 - **Connection**: Node-postgres (pg) pool
 
-Tables: users, tasks, notes, resources - all with proper foreign key relationships to userId.
+Tables: users_local (with role, gender, social links), tasks, notes, resources, lectures, replit_users (for Google auth), sessions - all with proper foreign key relationships to userId.
+
+File uploads stored in `uploads/lectures/{userId}/` and `uploads/avatars/` directories. Multer handles multipart file uploads with 100MB limit for lectures and 5MB for avatars. PDFs open inline in browser; other formats trigger download.
 
 ### Shared Code
 - **Location**: /shared directory

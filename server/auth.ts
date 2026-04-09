@@ -61,7 +61,6 @@ export function setupAuth(app: Express) {
 
   passport.deserializeUser(async (id: any, done) => {
     try {
-      console.log("Deserializing user ID:", id, "Type:", typeof id);
       // Replit Auth uses string UUIDs with hyphens
       // Local users use numeric IDs (as numbers or numeric strings)
       if (typeof id === 'string' && id.includes('-')) {
@@ -144,8 +143,17 @@ export function setupAuth(app: Express) {
       return res.sendStatus(401);
     }
     try {
-      const { displayName, bio, avatarUrl } = req.body;
-      const updated = await storage.updateUser((req.user as any).id, { displayName, bio, avatarUrl });
+      const { displayName, bio, avatarUrl, role, gender, linkedinUrl, githubUrl, websiteUrl } = req.body;
+      const updated = await storage.updateUser((req.user as any).id, {
+        displayName,
+        bio,
+        avatarUrl,
+        role,
+        gender,
+        linkedinUrl,
+        githubUrl,
+        websiteUrl,
+      });
       if (!updated) return res.status(404).json({ message: "User not found" });
       res.json(updated);
     } catch (err) {

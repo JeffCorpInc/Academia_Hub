@@ -11,7 +11,8 @@ import {
   Menu,
   Moon,
   Sun,
-  GraduationCap
+  GraduationCap,
+  BookOpen
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -49,6 +50,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { icon: CheckSquare, label: "Tasks", href: "/tasks" },
     { icon: StickyNote, label: "Notes", href: "/notes" },
     { icon: Library, label: "Resources", href: "/resources" },
+    { icon: BookOpen, label: "Lectures", href: "/lectures" },
     { icon: Settings, label: "Settings", href: "/settings" },
   ];
 

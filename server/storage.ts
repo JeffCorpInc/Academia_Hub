@@ -1,9 +1,10 @@
 import { 
-  usersTable as users, tasks, notes, resources,
+  usersTable as users, tasks, notes, resources, lectures,
   type User, type InsertUser,
   type Task, type InsertTask,
   type Note, type InsertNote,
-  type Resource, type InsertResource
+  type Resource, type InsertResource,
+  type Lecture, type InsertLecture,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
@@ -28,6 +29,11 @@ export interface IStorage {
   createResource(resource: InsertResource): Promise<Resource>;
   updateResource(id: number, resource: Partial<InsertResource>): Promise<Resource | undefined>;
   deleteResource(id: number): Promise<void>;
+
+  getLectures(userId: number): Promise<Lecture[]>;
+  getLecture(id: number): Promise<Lecture | undefined>;
+  createLecture(lecture: InsertLecture & { userId: number }): Promise<Lecture>;
+  deleteLecture(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -103,6 +109,24 @@ export class DatabaseStorage implements IStorage {
 
   async deleteResource(id: number): Promise<void> {
     await db.delete(resources).where(eq(resources.id, id));
+  }
+
+  async getLectures(userId: number): Promise<Lecture[]> {
+    return await db.select().from(lectures).where(eq(lectures.userId, userId));
+  }
+
+  async getLecture(id: number): Promise<Lecture | undefined> {
+    const [lecture] = await db.select().from(lectures).where(eq(lectures.id, id));
+    return lecture;
+  }
+
+  async createLecture(data: InsertLecture & { userId: number }): Promise<Lecture> {
+    const [lecture] = await db.insert(lectures).values(data).returning();
+    return lecture;
+  }
+
+  async deleteLecture(id: number): Promise<void> {
+    await db.delete(lectures).where(eq(lectures.id, id));
   }
 }
 

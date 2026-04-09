@@ -11,11 +11,16 @@ export const usersTable = pgTable("users_local", {
   displayName: text("display_name"),
   bio: text("bio"),
   avatarUrl: text("avatar_url"),
+  role: text("role"), // student, teacher, professor, director, owner
+  gender: text("gender"), // male, female, other, prefer_not_to_say
+  linkedinUrl: text("linkedin_url"),
+  githubUrl: text("github_url"),
+  websiteUrl: text("website_url"),
 });
 
 export const tasks = pgTable("tasks", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(), // references users.id
+  userId: integer("user_id").notNull(),
   title: text("title").notNull(),
   description: text("description"),
   status: text("status").notNull().default("todo"), // todo, in_progress, done
@@ -42,12 +47,28 @@ export const resources = pgTable("resources", {
   status: text("status").default("active"),
 });
 
+export const lectures = pgTable("lectures", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  title: text("title").notNull(),
+  filename: text("filename").notNull(), // stored filename on disk
+  originalName: text("original_name").notNull(),
+  mimeType: text("mime_type").notNull(),
+  size: integer("size").notNull(),
+  uploadedAt: timestamp("uploaded_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(usersTable).pick({
   username: true,
   password: true,
   displayName: true,
   bio: true,
   avatarUrl: true,
+  role: true,
+  gender: true,
+  linkedinUrl: true,
+  githubUrl: true,
+  websiteUrl: true,
 });
 
 export const insertTaskSchema = createInsertSchema(tasks, {
@@ -56,6 +77,7 @@ export const insertTaskSchema = createInsertSchema(tasks, {
 
 export const insertNoteSchema = createInsertSchema(notes).omit({ id: true, userId: true, createdAt: true });
 export const insertResourceSchema = createInsertSchema(resources).omit({ id: true, userId: true });
+export const insertLectureSchema = createInsertSchema(lectures).omit({ id: true, userId: true, uploadedAt: true });
 
 export type User = typeof usersTable.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -65,3 +87,5 @@ export type Note = typeof notes.$inferSelect;
 export type InsertNote = z.infer<typeof insertNoteSchema>;
 export type Resource = typeof resources.$inferSelect;
 export type InsertResource = z.infer<typeof insertResourceSchema>;
+export type Lecture = typeof lectures.$inferSelect;
+export type InsertLecture = z.infer<typeof insertLectureSchema>;

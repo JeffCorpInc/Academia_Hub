@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { insertUserSchema, insertTaskSchema, insertNoteSchema, insertResourceSchema, usersTable, tasks, notes, resources } from './schema';
 
-export type { User, InsertUser, Task, InsertTask, Note, InsertNote, Resource, InsertResource } from './schema';
+export type { User, InsertUser, Task, InsertTask, Note, InsertNote, Resource, InsertResource, Lecture, InsertLecture } from './schema';
 
 export const errorSchemas = {
   validation: z.object({

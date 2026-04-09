@@ -9,6 +9,7 @@ import Dashboard from "@/pages/dashboard";
 import TasksPage from "@/pages/tasks";
 import NotesPage from "@/pages/notes";
 import ResourcesPage from "@/pages/resources";
+import LecturesPage from "@/pages/lectures";
 import SettingsPage from "@/pages/settings";
 import { Layout } from "@/components/layout";
 import { useAuth } from "@/hooks/use-auth";
@@ -54,6 +55,9 @@ function Router() {
       </Route>
       <Route path="/resources">
         <ProtectedRoute component={ResourcesPage} />
+      </Route>
+      <Route path="/lectures">
+        <ProtectedRoute component={LecturesPage} />
       </Route>
       <Route path="/settings">
         <ProtectedRoute component={SettingsPage} />
