@@ -99,7 +99,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Avatar>
             <div className="flex flex-col overflow-hidden">
               <span className="text-sm font-medium truncate">{user?.displayName || user?.username}</span>
-              <span className="text-xs text-muted-foreground truncate">Student</span>
+              <span className="text-xs text-muted-foreground truncate capitalize">{user?.role || "Student"}</span>
             </div>
           </div>
           <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-8 w-8 rounded-full">
