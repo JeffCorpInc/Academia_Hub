@@ -1,1 +1,1 @@
-web: node dist/index.cjs
+web: node --experimental-specifier-resolution=node dist/index.js
