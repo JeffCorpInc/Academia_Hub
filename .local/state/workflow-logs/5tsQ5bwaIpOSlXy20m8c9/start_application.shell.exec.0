@@ -1,0 +1,22 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K10:09:09 AM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+10:09:17 AM [express] GET /api/user 401 in 5ms
+10:09:26 AM [express] GET /api/user 401 in 1ms
+10:09:45 AM [express] GET /api/login 302 in 47ms
+Internal Server Error: Error: Failed to serialize user into session
+    at pass [90m(/home/runner/workspace/[39mnode_modules/[4mpassport[24m/lib/authenticator.js:296:19[90m)[39m
+    at serialized [90m(/home/runner/workspace/[39mnode_modules/[4mpassport[24m/lib/authenticator.js:301:7[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mserver/auth.ts:59:5[90m)[39m
+    at pass [90m(/home/runner/workspace/[39mnode_modules/[4mpassport[24m/lib/authenticator.js:309:9[90m)[39m
+    at Authenticator.serializeUser [90m(/home/runner/workspace/[39mnode_modules/[4mpassport[24m/lib/authenticator.js:314:5[90m)[39m
+    at [90m/home/runner/workspace/[39mnode_modules/[4mpassport[24m/lib/sessionmanager.js:33:10
+    at [90m/home/runner/workspace/[39mnode_modules/[4mexpress-session[24m/session/store.js:54:5
+    at [90m/home/runner/workspace/[39mnode_modules/[4mconnect-pg-simple[24m/index.js:411:24
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)[39m
+10:10:00 AM [express] GET /api/callback 500 in 152ms :: {"message":"Failed to serialize user into session"}

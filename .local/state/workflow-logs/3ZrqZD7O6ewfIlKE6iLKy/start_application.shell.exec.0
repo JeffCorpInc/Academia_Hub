@@ -1,0 +1,89 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K10:17:52 AM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+10:17:59 AM [express] GET /api/user 401 in 2ms
+10:18:00 AM [express] GET /api/user 401 in 4ms
+10:18:26 AM [express] POST /api/login 200 in 109ms :: {"id":1,"username":"demo","password":"75232cede73a91fc18726da0e471976f2dbb85c15a949ad69f2a0817adf61b26bfd406e358aee0de567e6fddc960363bf68d37051f749b345c1e9c9c5942a556.4dc9db9cd93f3217bb3e604509be6708","displayName":"Demo User","bio":"I am a student managing my academic life.","avatarUrl":"https://github.com/shadcn.png"}
+Deserializing user ID: [33m1[39m Type: number
+10:18:26 AM [express] GET /api/tasks 200 in 12ms :: [{"id":2,"userId":1,"title":"Study for Calculus Exam","description":"Review chapters 4 and 5.","status":"in_progress","priority":"medium","dueDate":"2026-01-27T08:53:44.195Z"},{"id":3,"userId":1,"title":"Lab manual","description":"pnd","status":"todo","priority":"high","dueDate":"2026-01-27T00:00:00.000Z"},{"id":4,"userId":1,"title":"Complete Research Paper","description":"Draft the methodology section for the AI Ethics paper.","status":"in_progress","priority":"high","dueDate":"2026-01-31T09:17:24.121Z"},{"id":5,"userId":1,"title":"Study for Calculus Exam","description":"Review chapters 4 and 5.","status":"todo","priority":"medium","dueDate":"2026-01-27T09:17:24.128Z"},{"id":6,"userId":1,"title":"lab 2","description":"adv prog","status":"todo","priority":"medium","dueDate":"2026-02-01T00:00:00.000Z"}]
+Deserializing user ID: [33m1[39m Type: number
+10:18:26 AM [express] GET /api/notes 200 in 24ms :: [{"id":1,"userId":1,"title":"Thesis Ideas","content":"1. Impact of AI on education.\n2. Sustainable energy solutions.\n3. Urban planning in 2050.","isFavorite":true,"createdAt":"2026-01-24T08:53:44.200Z"},{"id":2,"userId":1,"title":"full Moon","content":"today is the blood moon day","isFavorite":false,"createdAt":"2026-01-24T09:03:40.141Z"},{"id":3,"userId":1,"title":"Thesis Ideas","content":"1. Impact of AI on education.\n2. Sustainable energy solutions.\n3. Urban planning in 2050.","isFavorite":true,"createdAt":"2026-01-24T09:17:24.132Z"}]
+Deserializing user ID: [33m1[39m Type: number
+10:18:33 AM [express] GET /api/resources 200 in 8ms :: [{"id":1,"userId":1,"title":"Lecture Slides - Week 5","description":"Slides on Linear Algebra.","link":"https://example.com/slides","type":"assignment","status":"active"},{"id":2,"userId":1,"title":"Web Enginnering Project is Due","description":"Sir ramzan","link":"","type":"project","status":"active"},{"id":3,"userId":1,"title":"Quantum Mechanics","description":"Study","link":"www.google.com","type":"research_paper","status":"active"},{"id":4,"userId":1,"title":"Lab Manuals","description":"Pnd","link":"","type":"assignment","status":"active"},{"id":5,"userId":1,"title":"Lecture Slides - Week 5","description":"Slides on Linear Algebra.","link":"https://example.com/slides","type":"assignment","status":"active"}]
+Deserializing user ID: [33m1[39m Type: number
+10:19:05 AM [express] PATCH /api/user 200 in 21ms :: {"id":1,"username":"demo","password":"75232cede73a91fc18726da0e471976f2dbb85c15a949ad69f2a0817adf61b26bfd406e358aee0de567e6fddc960363bf68d37051f749b345c1e9c9c5942a556.4dc9db9cd93f3217bb3e604509be6708","displayName":"Mehdi Jaff","bio":"I am the creator of this project","avatarUrl":"https://github.com/shadcn.png"}
+Deserializing user ID: [33m1[39m Type: number
+10:26:53 AM [express] GET /api/notes 304 in 52ms :: [{"id":1,"userId":1,"title":"Thesis Ideas","content":"1. Impact of AI on education.\n2. Sustainable energy solutions.\n3. Urban planning in 2050.","isFavorite":true,"createdAt":"2026-01-24T08:53:44.200Z"},{"id":2,"userId":1,"title":"full Moon","content":"today is the blood moon day","isFavorite":false,"createdAt":"2026-01-24T09:03:40.141Z"},{"id":3,"userId":1,"title":"Thesis Ideas","content":"1. Impact of AI on education.\n2. Sustainable energy solutions.\n3. Urban planning in 2050.","isFavorite":true,"createdAt":"2026-01-24T09:17:24.132Z"}]
+Deserializing user ID: [33m1[39m Type: number
+10:26:54 AM [express] GET /api/tasks 304 in 8ms :: [{"id":2,"userId":1,"title":"Study for Calculus Exam","description":"Review chapters 4 and 5.","status":"in_progress","priority":"medium","dueDate":"2026-01-27T08:53:44.195Z"},{"id":3,"userId":1,"title":"Lab manual","description":"pnd","status":"todo","priority":"high","dueDate":"2026-01-27T00:00:00.000Z"},{"id":4,"userId":1,"title":"Complete Research Paper","description":"Draft the methodology section for the AI Ethics paper.","status":"in_progress","priority":"high","dueDate":"2026-01-31T09:17:24.121Z"},{"id":5,"userId":1,"title":"Study for Calculus Exam","description":"Review chapters 4 and 5.","status":"todo","priority":"medium","dueDate":"2026-01-27T09:17:24.128Z"},{"id":6,"userId":1,"title":"lab 2","description":"adv prog","status":"todo","priority":"medium","dueDate":"2026-02-01T00:00:00.000Z"}]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m10:33:38 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/settings.tsx, /src/pages/notes.tsx, /src/pages/resources.tsx, /src/pages/tasks.tsx, /src/pages/auth.tsx, /src/App.tsx, /src/pages/dashboard.tsx, /src/components/layout.tsx[22m
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
+Deserializing user ID: [33m1[39m Type: number
